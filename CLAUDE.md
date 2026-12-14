@@ -33,6 +33,19 @@ brief.md ─▶ Phase 0 KHUNG (PLAN.md) ──[duyệt]──▶ các phase theo
 | doc-reviewer | **Tài liệu đã viết** có đủ, nhất quán, truy vết, đã xử lý kết quả thẩm định chưa | Phase 6 |
 | qc-lead | **Bàn giao cho QC** sau khi dev xong: kịch bản test, mã lỗi, regression | Phase 8 |
 
+## Skills (`.claude/skills/`) — agent là "ai làm", skill là "làm thế nào"
+| Skill | Dùng khi | Nạp sẵn cho agent |
+|---|---|---|
+| quy-trinh-tuan-tu | Trước mọi việc trong dự án; `/quy-trinh-tuan-tu <du-an>` để xem làm gì tiếp | (phiên chính) |
+| mo-dong-phien | Mở/đóng phiên và phase | (phiên chính) |
+| checklist-impact | Phân tích / review impact | impact-analyst, doc-reviewer |
+| checklist-qc-tham-dinh | Thẩm định, AC, kịch bản test | feature-validator, doc-reviewer, qc-lead |
+| viet-user-story-ac | Viết story/AC/PRD | product-owner, task-planner |
+| truy-vet-id | Cấp ID, kiểm tra truy vết | hầu hết agent |
+| xuat-task | tasks.md, tasks.csv, GitHub Issues | task-planner |
+
+Skill tham chiếu `guidelines/` chứ không chép lại; sửa quy tắc thì sửa ở `guidelines/`.
+
 ## Hiện trạng sản phẩm (`san-pham/`)
 - `san-pham/tinh-nang.md` là danh mục tính năng đang có (`F-xx`); impact-analyst đối chiếu với nó. Trống → chạy `/cap-nhat-san-pham` trước.
 - Sau mỗi dự án bàn giao: `/cap-nhat-san-pham <du-an>` để danh mục luôn đúng.
@@ -58,6 +71,7 @@ projects/<ten-du-an>/
 ```
 
 ## Quy tắc bắt buộc
+0. **Tuần tự**: trước khi làm bất cứ gì trong một dự án, dùng skill `quy-trinh-tuan-tu` (`python scripts/trang_thai.py <du-an>`) và chỉ làm phase "TIẾP THEO".
 1. **Khung trước**: không chạy phase nào khi `PLAN.md` chưa "Đã duyệt". Đổi khung → tăng phiên bản và xin duyệt lại.
 2. **Mở phiên**: đọc `brief.md` → `PLAN.md` → `progress.md` → `phien-ke.md` → README của phase sắp làm.
 3. **Đóng phase**: trả lời hết "Câu hỏi đóng phase" trong README; câu nào chưa trả lời được → hỏi người dùng hoặc ghi vào `phien-ke.md`, để phase ở "Chờ đóng".

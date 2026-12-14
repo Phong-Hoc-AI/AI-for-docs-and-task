@@ -43,4 +43,4 @@ jobs:
             tạo nhánh docs/<du-an>-phase-<n>, commit, push, `gh pr create` với tóm tắt ≤ 5 dòng, link tài liệu và câu hỏi cần trả lời.
           claude_args: |
             --max-turns 120
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Task,Bash(printenv:*),Bash(python scripts/check_docs.py:*),Bash(git:*),Bash(gh pr create:*)"
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Task,Bash(printenv:*),Bash(python scripts/check_docs.py:*),Bash(python scripts/trang_thai.py:*),Bash(git:*),Bash(gh pr create:*)"
