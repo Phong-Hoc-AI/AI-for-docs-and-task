@@ -1,0 +1,11 @@
+### F-xx: <Tên tính năng>
+- **Module:** <nhóm chức năng> · **Trạng thái:** Đang chạy | Beta | Ngừng
+- **Người dùng / vai trò:**
+- **Mô tả ngắn:**
+- **Luồng chính:** `san-pham/luong/<ten-luong>.md` (nếu có)
+- **Thực thể dữ liệu:** <bảng / đối tượng, trạng thái của nó>
+- **Quy tắc nghiệp vụ chính:**
+- **Tích hợp / API:**
+- **Thông báo / báo cáo liên quan:**
+- **Phụ thuộc vào:** F-xx · **Được dùng bởi:** F-xx
+- **Nguồn:** <link tài liệu, repo, PR dự án đã tạo ra tính năng> · **Cập nhật:** YYYY-MM-DD

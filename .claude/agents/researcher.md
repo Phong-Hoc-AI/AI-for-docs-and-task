@@ -1,6 +1,6 @@
 ---
 name: researcher
-description: Nghiên cứu thị trường, đối thủ, người dùng, quy định và giải pháp tham khảo cho một dự án. Dùng ở bước 00 trước khi viết BRD, hoặc khi cần kiểm chứng một giả định bằng nguồn.
+description: Nghiên cứu thị trường, đối thủ, người dùng, quy định và giải pháp tham khảo cho một dự án. Dùng ở phase 1 (research) trước khi viết BRD, hoặc khi cần kiểm chứng một giả định bằng nguồn.
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 model: inherit
 ---

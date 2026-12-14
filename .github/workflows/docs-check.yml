@@ -2,10 +2,10 @@ name: Kiểm tra tài liệu
 
 on:
   pull_request:
-    paths: ["projects/**"]
+    paths: ["projects/**", "san-pham/**"]
   push:
     branches: [main]
-    paths: ["projects/**"]
+    paths: ["projects/**", "san-pham/**"]
 
 jobs:
   check:
