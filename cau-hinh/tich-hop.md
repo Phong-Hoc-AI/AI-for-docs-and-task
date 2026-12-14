@@ -11,7 +11,7 @@ Các lệnh và agent đọc file này để biết đẩy tài liệu/task đi 
 | Trang gốc cho hướng dẫn | `AI Docs — Hướng dẫn & Guideline` |
 | Mẫu trang yêu cầu | Product requirements blueprint (dùng cho PRD) |
 | Jira project | `KAN` |
-| Loại issue | Epic cho `EP-xx`, Story cho `US-xx`, Task/Sub-task cho `T-xxx` |
+| Loại issue | Epic cho `EP-xx`, Story cho `US-xx`, Task cho `T-xxx` (Subtask nếu cần chia nhỏ). Loại có trong KAN: Epic, Story, Task, Subtask, Feature, Bug |
 
 ## Figma (MCP server `figma`)
 | Mục | Giá trị |
