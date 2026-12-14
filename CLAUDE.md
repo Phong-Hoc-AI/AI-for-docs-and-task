@@ -81,6 +81,13 @@ projects/<ten-du-an>/
 7. **Truy vết**: ID `BR / RULE / UC / FR / NFR / EP / US / SCR / T`, tính năng hiện có `F` (định nghĩa trong `san-pham/`). Task trỏ về story, story trỏ về FR, FR trỏ về BR. Kiểm tra bằng `python scripts/check_docs.py`.
 8. Mọi thay đổi đi qua **nhánh + PR** (`docs/<ten-du-an>-<phase>`), không commit thẳng lên `main`. Commit: `docs(<ten-du-an>): <tóm tắt>`.
 
+## Tích hợp (MCP: `.mcp.json`; đích: `cau-hinh/tich-hop.md`)
+- **Confluence**: `/dang-confluence <du-an>|huong-dan` đăng tài liệu đã duyệt; BA/impact-analyst đọc tài liệu cũ làm nguồn.
+- **Jira** (project KAN): `/tao-task <du-an> jira` tạo Epic/Story/Task; impact-analyst tra issue liên quan.
+- **Figma**: ux-designer đọc thiết kế để viết design spec.
+- Repo là nguồn sự thật; mọi thao tác ghi ra Confluence/Jira/Figma phải hỏi người dùng trước.
+- Đồng bộ: hook `SessionStart` chạy `scripts/dong-bo.sh` để kéo bản mới nhất từ `main`. Người dùng hỏi "đồng bộ bản mới nhất" → commit việc đang dở rồi `git merge origin/main`.
+
 ## Thông báo
 - Kết thúc mỗi phase hoặc khi dừng ở cổng duyệt: gửi tóm tắt ≤ 5 dòng + link PR/tài liệu + câu hỏi cần trả lời.
 - Nếu có Slack connector và người dùng đã chỉ định kênh, gửi tóm tắt đó vào kênh/thread của dự án; nếu không, ghi vào comment PR/issue.

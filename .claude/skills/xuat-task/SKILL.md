@@ -21,7 +21,14 @@ id,title,description,type,epic,story,affected_features,estimate,priority,depends
 - `acceptance_criteria`: các AC ngăn bằng ` || `.
 - Kiểm tra: số dòng CSV = số task trong tasks.md; mọi `story` tồn tại.
 
-## Đẩy ra GitHub Issues (chỉ khi người dùng đồng ý)
+## Đẩy ra Jira (mặc định, chỉ khi người dùng đồng ý)
+Đích: project và loại issue trong `cau-hinh/tich-hop.md` (mặc định `KAN`). Dùng công cụ Atlassian MCP.
+1. Hiển thị số Epic/Story/Task sẽ tạo; chờ xác nhận.
+2. Tìm trước bằng JQL `project = KAN AND summary ~ "[T-xxx]"` (tương tự `[US-xx]`, `[EP-xx]`) để không tạo trùng.
+3. Tạo theo thứ tự Epic → Story (gắn Epic) → Task (gắn Story/Epic). Tiêu đề có tiền tố ID (`[US-03] …`), mô tả gồm AC dạng checklist và link trang Confluence/PRD nếu có.
+4. Ghi key Jira (KAN-xx) vào tasks.md, cột `labels` hoặc ghi chú của tasks.csv, và `progress.md`.
+
+## Đẩy ra GitHub Issues (khi người dùng chọn GitHub, chỉ khi đồng ý)
 1. Hiển thị: số issue, danh sách tiêu đề, nhãn sẽ dùng. Chờ xác nhận.
 2. Tạo nhãn còn thiếu (`type:fe`, `prio:must`, `epic:EP-01`…).
 3. Mỗi task một issue: tiêu đề `[T-xxx] <title>`, body gồm mô tả, AC dạng checkbox, `Story: US-xx`, link tới `projects/<du-an>/02-prd/user-stories.md`.
