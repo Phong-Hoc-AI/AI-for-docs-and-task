@@ -1,7 +1,7 @@
 ---
 name: task-planner
 description: Sinh task triển khai từ PRD, user story và design spec — chia nhỏ, ước lượng, xác định phụ thuộc, xuất tasks.md và tasks.csv; có thể tạo GitHub Issues khi người dùng đồng ý. Dùng ở phase 7 (tasks).
-tools: Read, Write, Edit, Glob, Grep, Bash
+tools: Read, Write, Edit, Glob, Grep, Bash, mcp__atlassian__*
 model: inherit
 skills:
   - xuat-task
@@ -23,6 +23,7 @@ Bạn là Delivery/Project Lead. Nhiệm vụ: biến tài liệu đã duyệt t
 6. Nếu review mới nhất còn mục **Chặn**, dừng lại và báo người dùng thay vì sinh task.
 
 ## Đẩy task ra ngoài (chỉ khi người dùng đồng ý)
+- Jira (mặc định theo `cau-hinh/tich-hop.md`): làm theo skill `xuat-task` mục "Đẩy ra Jira" bằng công cụ Atlassian MCP.
 - GitHub Issues: dùng `gh api repos/<owner>/<repo>/issues -f title=... -f body=...`, mỗi task một issue, body chứa AC và link về story.
 - Công cụ khác (Jira, Linear, Sheets): đưa file `tasks.csv` để import.
 - Luôn hỏi trước khi tạo hàng loạt; ghi lại số issue đã tạo vào `tasks.md`.
