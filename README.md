@@ -12,13 +12,13 @@ Bộ agent + template + workflow để Claude làm việc BA/PO theo quy trình 
 1. Thêm secret `ANTHROPIC_API_KEY` vào repo (Settings › Secrets and variables › Actions).
 2. Tạo nhãn `auto-docs`.
 3. Tạo issue bằng mẫu **Yêu cầu tài liệu mới** → Claude mở PR khung.
-4. Duyệt khung trong PR, rồi comment `@claude /chay-phase ten-du-an 1` để chạy tiếp.
+4. Duyệt khung trong PR, rồi comment `@claude /chay-phase ten-du-an 1` để chạy tiếp — hoặc vào tab **Actions › Claude — chạy phase**, nhập tên dự án và số phase (`auto` để chạy nối tiếp).
 
 ## Thành phần
 | Thư mục | Nội dung |
 |---|---|
 | `.claude/agents/` | 8 agent: researcher, business-analyst, product-owner, ux-designer, doc-writer, doc-reviewer, task-planner, qc-lead |
-| `.claude/commands/` | `/khoi-tao`, `/khung`, `/chay-phase`, `/auto-docs`, `/research`, `/brd`, `/prd`, `/design`, `/review`, `/tao-task`, `/ban-giao`, `/ket-phien` |
+| `.claude/commands/` | `/khoi-tao`, `/khung`, `/chay-phase`, `/auto-docs`, `/research`, `/brd`, `/prd`, `/design`, `/review-doi-khang`, `/tao-task`, `/ban-giao`, `/ket-phien` |
 | `guidelines/` | Quy tắc viết docs, user story & AC, task |
 | `templates/` | brief, PLAN, phase README, research, BRD, use case, PRD, user story, design spec, review, task, bàn giao QC, progress, phiên kế |
 | `scripts/check_docs.py` | Kiểm tra cấu trúc dự án và truy vết ID |

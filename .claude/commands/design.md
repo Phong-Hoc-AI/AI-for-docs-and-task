@@ -1,5 +1,5 @@
 ---
-description: Chuẩn bị design spec: user flow, màn hình, wireframe
+description: "Chuẩn bị design spec — user flow, màn hình, wireframe"
 argument-hint: <ten-du-an> [ghi chú thêm]
 ---
 Bước **03 Design** cho dự án. Đối số: $ARGUMENTS

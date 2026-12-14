@@ -15,7 +15,7 @@ flowchart TD
 ## 3. Danh sách màn hình
 | ID | Tên | Mục đích | Story |
 |---|---|---|---|
-| SCR-01 | | | US-01 |
+| SCR-01 | | | US-xx |
 
 ## 4. Chi tiết màn hình
 ### SCR-01: <Tên>

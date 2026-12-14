@@ -13,7 +13,7 @@ brief.md ─▶ Phase 0 KHUNG (PLAN.md) ──[duyệt]──▶ các phase theo
   2 brd               business-analyst  /brd            [duyệt]
   3 prd + story       product-owner     /prd            [duyệt MVP]
   4 design spec       ux-designer       /design
-  5 review-doi-khang  doc-reviewer      /review
+  5 review-doi-khang  doc-reviewer      /review-doi-khang
   6 tasks             task-planner      /tao-task       [duyệt trước khi đẩy ra ngoài]
   7 ban-giao QC       qc-lead           /ban-giao       [duyệt]
 ```
@@ -57,4 +57,6 @@ projects/<ten-du-an>/
 ## Tự động hoá trên GitHub
 - Issue tạo từ mẫu **"Yêu cầu tài liệu mới"** (nhãn `auto-docs`) → workflow `claude.yml` tự `/khoi-tao` + `/khung` và mở PR khung.
 - Comment `@claude ...` trong issue/PR → Claude làm theo yêu cầu (ví dụ: `@claude /chay-phase quan-ly-kho 2`).
+- Tab **Actions › Claude — chạy phase** (`chay-phase.yml`): chạy tay một phase hoặc `auto`, kết quả là một PR.
+- Workflow theo sự kiện issue chỉ chạy bản nằm trên `main`; khi Claude chạy trên GitHub, mỗi phase kết thúc bằng một PR để duyệt.
 - `docs-check.yml` chạy `scripts/check_docs.py` trên mọi PR đụng tới `projects/`.
