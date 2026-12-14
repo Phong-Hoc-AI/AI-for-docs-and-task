@@ -11,15 +11,31 @@ Repo này là "xưởng tài liệu" cho công việc BA/PO: từ một ý tư�
 brief.md ─▶ Phase 0 KHUNG (PLAN.md) ──[duyệt]──▶ các phase theo PLAN:
   1 research          researcher        /research
   2 brd               business-analyst  /brd            [duyệt]
-  3 prd + story       product-owner     /prd            [duyệt MVP]
-  4 design spec       ux-designer       /design
-  5 review-doi-khang  doc-reviewer      /review-doi-khang
-  6 tasks             task-planner      /tao-task       [duyệt trước khi đẩy ra ngoài]
-  7 ban-giao QC       qc-lead           /ban-giao       [duyệt]
+  3 tham-dinh         impact-analyst    /tham-dinh      [duyệt: Go / Go có điều kiện / No-go]
+                      + feature-validator
+  4 prd + story       product-owner     /prd            [duyệt MVP]
+  5 design spec       ux-designer       /design
+  6 review-doi-khang  doc-reviewer      /review-doi-khang
+  7 tasks             task-planner      /tao-task       [duyệt trước khi đẩy ra ngoài]
+  8 ban-giao QC       qc-lead           /ban-giao       [duyệt]
+  sau bàn giao                          /cap-nhat-san-pham <du-an>
 ```
 - `/khoi-tao` tạo dự án → `/khung` dựng PLAN.md + phases/ → người dùng duyệt khung.
 - `/chay-phase <du-an> <n>` chạy **một phase trong một phiên**. `/auto-docs <du-an>` tự chạy nối tiếp và dừng ở cổng duyệt.
 - `doc-writer` dùng bất cứ lúc nào để biên tập / chuẩn hoá tài liệu.
+- `/phan-tich-impact "<mô tả>"` dùng nhanh bất cứ lúc nào, không cần dự án.
+
+## Phân vai kiểm tra (tránh chồng chéo)
+| Agent | Kiểm tra cái gì | Khi nào |
+|---|---|---|
+| impact-analyst | Tính năng mới **ảnh hưởng tới tính năng đang có** (F-xx) thế nào; phạm vi regression | Phase 3, hoặc khi phạm vi đổi |
+| feature-validator | **Bản thân tính năng** có logic, đủ trường hợp, test được, hợp lý, khả thi không — góc nhìn QC | Phase 3, trước khi viết PRD |
+| doc-reviewer | **Tài liệu đã viết** có đủ, nhất quán, truy vết, đã xử lý kết quả thẩm định chưa | Phase 6 |
+| qc-lead | **Bàn giao cho QC** sau khi dev xong: kịch bản test, mã lỗi, regression | Phase 8 |
+
+## Hiện trạng sản phẩm (`san-pham/`)
+- `san-pham/tinh-nang.md` là danh mục tính năng đang có (`F-xx`); impact-analyst đối chiếu với nó. Trống → chạy `/cap-nhat-san-pham` trước.
+- Sau mỗi dự án bàn giao: `/cap-nhat-san-pham <du-an>` để danh mục luôn đúng.
 
 ## Cấu trúc một dự án
 Mỗi dự án nằm ở `projects/<ten-du-an>/` (kebab-case, không dấu):
@@ -33,6 +49,7 @@ projects/<ten-du-an>/
   phases/<n>-<ten>/README.md   # việc, đầu ra, điều kiện xong, câu hỏi đóng phase
   00-research/research-report.md
   01-brd/brd.md
+  tham-dinh/impact-analysis.md, tham-dinh-tinh-nang.md
   02-prd/prd.md, user-stories.md
   03-design/design-spec.md
   04-review/review-doi-khang.md   # mỗi vòng review là một mục
@@ -47,7 +64,7 @@ projects/<ten-du-an>/
 4. **Đóng phiên** (`/ket-phien`): cập nhật `progress.md` và viết lại `phien-ke.md`. Phiên sau phải làm tiếp được chỉ bằng các file trên.
 5. **Luôn dùng template** trong `templates/` và tuân theo `guidelines/`.
 6. **Không bịa**: số liệu, đối thủ, quy định, endpoint, mã lỗi phải có nguồn. Chưa chắc → "Giả định" hoặc "Câu hỏi mở".
-7. **Truy vết**: ID `BR / RULE / UC / FR / NFR / EP / US / SCR / T`. Task trỏ về story, story trỏ về FR, FR trỏ về BR. Kiểm tra bằng `python scripts/check_docs.py`.
+7. **Truy vết**: ID `BR / RULE / UC / FR / NFR / EP / US / SCR / T`, tính năng hiện có `F` (định nghĩa trong `san-pham/`). Task trỏ về story, story trỏ về FR, FR trỏ về BR. Kiểm tra bằng `python scripts/check_docs.py`.
 8. Mọi thay đổi đi qua **nhánh + PR** (`docs/<ten-du-an>-<phase>`), không commit thẳng lên `main`. Commit: `docs(<ten-du-an>): <tóm tắt>`.
 
 ## Thông báo

@@ -1,8 +1,9 @@
 # AI for Docs & Task
 
-Bộ agent + template + workflow để Claude làm việc BA/PO theo quy trình **khung → research → BRD → PRD → design spec → review đối kháng → task → bàn giao QC**, mỗi phase một phiên, bàn giao qua `phien-ke.md`.
+Bộ agent + template + workflow để Claude làm việc BA/PO theo quy trình **khung → research → BRD → thẩm định (impact + QC) → PRD → design spec → review đối kháng → task → bàn giao QC**, mỗi phase một phiên, bàn giao qua `phien-ke.md`.
 
 ## Bắt đầu nhanh (Claude Code)
+0. Lần đầu: `/cap-nhat-san-pham "<link tài liệu / repo / mô tả sản phẩm hiện có>"` để dựng danh mục tính năng cho phân tích impact.
 1. `/khoi-tao ten-du-an "mô tả ý tưởng hoặc dán yêu cầu"`
 2. `/khung ten-du-an` → đọc `PLAN.md`, duyệt khung.
 3. `/chay-phase ten-du-an 1` (mỗi phase một phiên) — hoặc `/auto-docs ten-du-an` để chạy nối tiếp tới cổng duyệt kế tiếp.
@@ -17,12 +18,13 @@ Bộ agent + template + workflow để Claude làm việc BA/PO theo quy trình 
 ## Thành phần
 | Thư mục | Nội dung |
 |---|---|
-| `.claude/agents/` | 8 agent: researcher, business-analyst, product-owner, ux-designer, doc-writer, doc-reviewer, task-planner, qc-lead |
-| `.claude/commands/` | `/khoi-tao`, `/khung`, `/chay-phase`, `/auto-docs`, `/research`, `/brd`, `/prd`, `/design`, `/review-doi-khang`, `/tao-task`, `/ban-giao`, `/ket-phien` |
+| `.claude/agents/` | 10 agent: researcher, business-analyst, impact-analyst, feature-validator, product-owner, ux-designer, doc-writer, doc-reviewer, task-planner, qc-lead |
+| `.claude/commands/` | `/khoi-tao`, `/khung`, `/chay-phase`, `/auto-docs`, `/research`, `/brd`, `/tham-dinh`, `/phan-tich-impact`, `/prd`, `/design`, `/review-doi-khang`, `/tao-task`, `/ban-giao`, `/ket-phien`, `/cap-nhat-san-pham` |
 | `guidelines/` | Quy tắc viết docs, user story & AC, task |
-| `templates/` | brief, PLAN, phase README, research, BRD, use case, PRD, user story, design spec, review, task, bàn giao QC, progress, phiên kế |
+| `templates/` | brief, PLAN, phase README, research, BRD, use case, impact, thẩm định tính năng, tính năng sản phẩm, PRD, user story, design spec, review, task, bàn giao QC, progress, phiên kế |
 | `scripts/check_docs.py` | Kiểm tra cấu trúc dự án và truy vết ID |
 | `.github/` | Workflow Claude, workflow kiểm tra docs, mẫu issue, mẫu PR |
+| `san-pham/` | Danh mục tính năng đang có (F-xx) — nguồn cho phân tích impact |
 | `projects/` | Mỗi dự án một thư mục |
 
 Chi tiết quy trình và quy tắc: [CLAUDE.md](CLAUDE.md).

@@ -29,6 +29,7 @@ body:
       options:
         - label: Research
         - label: BRD
+        - label: Thẩm định (impact + QC, tính hợp lý)
         - label: PRD + user story
         - label: Design spec
         - label: Task

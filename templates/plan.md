@@ -23,13 +23,14 @@ Mỗi phase chạy trong **một phiên riêng**, có README ở `phases/<n>-<te
 | 0 | khung | product-owner | brief.md | PLAN.md | Người dùng duyệt | Có |
 | 1 | research | researcher | brief, PLAN | 00-research/ | Đủ câu hỏi NC có nguồn | Không |
 | 2 | brd | business-analyst | research | 01-brd/brd.md | Không còn câu hỏi chặn | Có |
-| 3 | prd | product-owner | brd | 02-prd/ | MVP được chốt | Có |
-| 4 | design | ux-designer | prd | 03-design/ | Mọi US Must có màn hình | Không |
-| 5 | review-doi-khang | doc-reviewer | 00–03 | 04-review/review-doi-khang.md | Kết luận ≥ "Đạt có điều kiện" | Không |
-| 6 | tasks | task-planner | prd, design, review | 05-tasks/ | Mọi US MVP có task | Có (trước khi đẩy ra ngoài) |
-| 7 | ban-giao | qc-lead | tất cả | ban-giao/ | QC xác nhận nhận bàn giao | Có |
+| 3 | tham-dinh | impact-analyst + feature-validator | brd, san-pham/ | tham-dinh/ | Kết luận Go/Go có điều kiện, ảnh hưởng Cao đã có quyết định | Có |
+| 4 | prd | product-owner | brd, tham-dinh | 02-prd/ | MVP được chốt | Có |
+| 5 | design | ux-designer | prd | 03-design/ | Mọi US Must có màn hình | Không |
+| 6 | review-doi-khang | doc-reviewer | 00–03, tham-dinh | 04-review/review-doi-khang.md | Kết luận ≥ "Đạt có điều kiện" | Không |
+| 7 | tasks | task-planner | prd, design, review, impact | 05-tasks/ | Mọi US MVP có task, có task regression | Có (trước khi đẩy ra ngoài) |
+| 8 | ban-giao | qc-lead | tất cả | ban-giao/ | QC xác nhận nhận bàn giao | Có |
 
-<Xoá / thêm phase cho phù hợp dự án. Có thể thêm phase triển khai sau phase 6.>
+<Xoá / thêm phase cho phù hợp dự án. Có thể thêm phase triển khai sau phase 7. Sau khi bàn giao, chạy `/cap-nhat-san-pham <ten-du-an>`.>
 
 ## 5. Thiết kế chung (nếu cần)
 <Liên kết tới `design/*.md`: kiến trúc, tích hợp, dữ liệu…>

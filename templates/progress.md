@@ -7,11 +7,12 @@
 | 0 | khung | Chưa làm | PLAN.md | | | |
 | 1 | research | Chưa làm | 00-research/research-report.md | | | |
 | 2 | brd | Chưa làm | 01-brd/brd.md | | | |
-| 3 | prd | Chưa làm | 02-prd/ | | | |
-| 4 | design | Chưa làm | 03-design/design-spec.md | | | |
-| 5 | review-doi-khang | Chưa làm | 04-review/review-doi-khang.md | | | |
-| 6 | tasks | Chưa làm | 05-tasks/ | | | |
-| 7 | ban-giao | Chưa làm | ban-giao/ | | | |
+| 3 | tham-dinh | Chưa làm | tham-dinh/impact-analysis.md, tham-dinh-tinh-nang.md | | | |
+| 4 | prd | Chưa làm | 02-prd/ | | | |
+| 5 | design | Chưa làm | 03-design/design-spec.md | | | |
+| 6 | review-doi-khang | Chưa làm | 04-review/review-doi-khang.md | | | |
+| 7 | tasks | Chưa làm | 05-tasks/ | | | |
+| 8 | ban-giao | Chưa làm | ban-giao/ | | | |
 
 Trạng thái: Chưa làm · Đang làm · Chờ đóng · Chờ duyệt · Đã đóng · Cần sửa
 
