@@ -1,0 +1,64 @@
+name: Claude — auto docs & task
+
+# Cần secret ANTHROPIC_API_KEY (Settings › Secrets and variables › Actions).
+# Kích hoạt khi:
+#  - nhắc @claude trong issue, comment, review;
+#  - tạo issue từ mẫu "Yêu cầu tài liệu mới" (nhãn auto-docs).
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+  issues:
+    types: [opened]
+
+jobs:
+  claude:
+    if: |
+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
+      (github.event_name == 'issues' && github.event.action == 'opened' && contains(github.event.issue.body, '@claude') && !contains(github.event.issue.labels.*.name, 'auto-docs'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+
+  auto-docs:
+    # Issue mới có nhãn auto-docs → khởi tạo dự án, dựng khung, mở PR để duyệt khung.
+    if: github.event_name == 'issues' && github.event.action == 'opened' && contains(github.event.issue.labels.*.name, 'auto-docs')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Đọc CLAUDE.md. Issue #${{ github.event.issue.number }} là yêu cầu tài liệu mới:
+            Đọc tiêu đề và nội dung issue bằng gh.
+            1. Chạy các bước của /khoi-tao với tên dự án lấy từ trường "Tên dự án" trong issue.
+            2. Chạy các bước của /khung để dựng PLAN.md và phases/.
+            3. Chạy /ket-phien, tạo nhánh docs/<ten-du-an>-khung, commit và mở PR "Khung: <ten-du-an>" liên kết issue.
+            4. Comment vào issue: tóm tắt khung, link PR, và các câu hỏi làm rõ. Dừng ở đây — chờ người dùng duyệt khung.
+          claude_args: |
+            --max-turns 60
