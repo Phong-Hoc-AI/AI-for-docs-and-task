@@ -1,0 +1,35 @@
+name: Yêu cầu tài liệu mới
+description: Gửi ý tưởng/yêu cầu — Claude sẽ khởi tạo dự án và dựng khung (PLAN.md) để anh duyệt
+title: "[Docs] <tên dự án>"
+labels: ["auto-docs"]
+body:
+  - type: input
+    id: ten-du-an
+    attributes:
+      label: Tên dự án
+      description: kebab-case, không dấu. Ví dụ quan-ly-kho
+    validations:
+      required: true
+  - type: textarea
+    id: yeu-cau
+    attributes:
+      label: Ý tưởng / yêu cầu gốc
+      description: Dán nguyên văn yêu cầu, email, ghi chú họp…
+    validations:
+      required: true
+  - type: textarea
+    id: boi-canh
+    attributes:
+      label: Bối cảnh bổ sung
+      description: Người dùng mục tiêu, hạn chót, ngân sách, link tham khảo
+  - type: checkboxes
+    id: dau-ra
+    attributes:
+      label: Đầu ra mong muốn
+      options:
+        - label: Research
+        - label: BRD
+        - label: PRD + user story
+        - label: Design spec
+        - label: Task
+        - label: Bàn giao QC

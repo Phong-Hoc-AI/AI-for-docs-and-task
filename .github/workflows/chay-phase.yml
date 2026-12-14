@@ -1,0 +1,46 @@
+name: Claude — chạy phase
+
+# Chạy tay một phase từ tab Actions (không cần comment @claude).
+# Kết quả: nhánh docs/<du-an>-phase-<n> + PR để duyệt.
+
+on:
+  workflow_dispatch:
+    inputs:
+      du_an:
+        description: "Tên dự án (thư mục trong projects/)"
+        required: true
+      phase:
+        description: "Số phase (theo PLAN.md), hoặc 'auto' để chạy nối tiếp tới cổng duyệt"
+        required: true
+        default: "auto"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        env:
+          DU_AN: ${{ inputs.du_an }}
+          PHASE: ${{ inputs.phase }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            Đọc CLAUDE.md. Dự án và phase nằm trong biến môi trường DU_AN và PHASE (đọc bằng `printenv DU_AN PHASE`).
+            - PHASE là số: làm các bước của .claude/commands/chay-phase.md cho phase đó.
+            - PHASE là "auto": làm các bước của .claude/commands/auto-docs.md.
+            Không có người dùng trực tiếp: gặp cổng duyệt hoặc câu hỏi cần người dùng thì ghi vào phien-ke.md và dừng.
+            Sau đó: chạy `python scripts/check_docs.py projects` và sửa lỗi; làm các bước của /ket-phien;
+            tạo nhánh docs/<du-an>-phase-<n>, commit, push, `gh pr create` với tóm tắt ≤ 5 dòng, link tài liệu và câu hỏi cần trả lời.
+          claude_args: |
+            --max-turns 120
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Task,Bash(printenv:*),Bash(python scripts/check_docs.py:*),Bash(git:*),Bash(gh pr create:*)"
